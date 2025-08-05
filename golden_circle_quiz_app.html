@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Circle Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .question { margin-bottom: 20px; }
+        .correct { color: green; }
+        .incorrect { color: red; }
+        .result { font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Golden Circle Quiz</h1>
+    <form id="quizForm">
+        <!-- Questions will be inserted here by JavaScript -->
+    </form>
+    <button onclick="checkAnswers()">Submit Answers</button>
+    <div id="result" class="result"></div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What three questions does Simon Sinek's Golden Circle model ask us?",
+                options: ["When, Where, How", "What, How, Why", "Who, What, Where", "What, When, Why"],
+                answer: 1
+            },
+            {
+                question: "Which element of the Golden Circle helps define a business proposition?",
+                options: ["The Why", "The What", "The How", "The When"],
+                answer: 1
+            },
+            {
+                question: "Which part of the Golden Circle is focused on defining a brand's values, personality, and behaviour?",
+                options: ["The Why", "The How", "The What", "The Where"],
+                answer: 1
+            },
+            {
+                question: "What component of the Golden Circle helps to define the purpose of a brand?",
+                options: ["The Why", "The What", "The How", "The When"],
+                answer: 0
+            },
+            {
+                question: "The Golden Circle model is applicable to which types of businesses?",
+                options: ["Only technology companies", "Only startups", "All businesses", "Only large corporations"],
+                answer: 2
+            },
+            {
+                question: "Which of the following companies apply the Golden Circle approach in their branding?",
+                options: ["Apple", "Samsung", "Red Bull", "All of the above"],
+                answer: 3
+            }
+        ];
+
+        const form = document.getElementById('quizForm');
+        quizData.forEach((q, index) => {
+            const div = document.createElement('div');
+            div.className = 'question';
+            div.innerHTML = `<p>${index + 1}. ${q.question}</p>`;
+            q.options.forEach((opt, optIndex) => {
+                div.innerHTML += `
+                    <label>
+                        <input type="radio" name="q${index}" value="${optIndex}">
+                        ${opt}
+                    </label><br>`;
+            });
+            form.appendChild(div);
+        });
+
+        function checkAnswers() {
+            let score = 0;
+            const formData = new FormData(form);
+            quizData.forEach((q, index) => {
+                const userAnswer = formData.get(`q${index}`);
+                const questionDiv = form.getElementsByClassName('question')[index];
+                if (parseInt(userAnswer) === q.answer) {
+                    questionDiv.classList.add('correct');
+                    questionDiv.classList.remove('incorrect');
+                    score++;
+                } else {
+                    questionDiv.classList.add('incorrect');
+                    questionDiv.classList.remove('correct');
+                }
+            });
+            document.getElementById('result').innerText = `You got ${score} out of ${quizData.length} correct!`;
+        }
+    </script>
+</body>
+</html>
